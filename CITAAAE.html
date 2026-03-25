@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>CITA</title>
+  <link rel="stylesheet" href="citas.css">
+  <script src="form.js" defer></script>
+</head>
+<body>
+ <header> 
+  <h1>Solicita tu Cita</h1>
+  <form id="miFormulario">
+    <label>Nombre:</label><br><input type="text"id="nombre" required><br><br>
+    <label>correo:</label><br><input type="correo"id="correo" required><br><br>
+    <label>Teléfono:</label><br><input type="text"id="telefono" required><br><br>
+    <label>Fecha:</label><br><input type="date"id="fecha" required><br><br>
+    <label>Hora:</label><br><input type="time"id="hora" required><br><br>
+    <label>Mensaje:</label><br><input type="mensaje"id="mensaje"required><br><br>
+    <button type="submit">Enviar</button>
+  </form>
+
+  <script>
+
+     const url ="https://script.google.com/macros/s/AKfycbyyO42JsYWWGGYubrSuHa3rpXuIO6-w0FRx6k4FmnsaS2p80Cqp6jHd7AeSyxfQLule/exec";
+
+    document.getElementById("miFormulario")
+.addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const datos = {
+        nombre: document.getElementById("nombre").value,
+        telefono: document.getElementById("telefono").value,
+        correo: document.getElementById("correo").value,
+        hora: document.getElementById("hora").value,
+        mensaje: document.getElementById("mensaje").value,
+        fecha: document.getElementById("fecha").value
+        
+    };
+
+    fetch(url, {
+        method: "POST",
+        body: JSON.stringify(datos)
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("mensaje").innerHTML = 
+        "Datos guardados correctamente ✔️";
+        document.getElementById("miFormulario").reset();
+    })
+    .catch(error => {
+        document.getElementById("mensaje").innerHTML = 
+        "Error al guardar ❌";
+    });
+
+});
+
+</script>
+
+  <p>
+    <nav class="regresar">
+        <ul>
+            <li><a href="CLINICA DENTAL.html"><h3> R e g r e s a r </h3></a></li>
+        </ul>
+    </nav>
+</center>
+<p><br>
+
+</body>
+</html>
